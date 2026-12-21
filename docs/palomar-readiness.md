@@ -11,7 +11,7 @@ nix develop -c just verify
 The [toolchain](../lean-toolchain), [Lake manifest](../lake-manifest.json)
 and [Nix lock file](../flake.lock) fix the software inputs. The build writes
 the article to `paper/main.pdf`. Compare the [mathematical claims](claims-and-costs.md)
-with the [reader's guide](../README.md) and [manuscript](../paper/main.typ).
+with the [reader's guide](lean-statements.md) and [manuscript](../paper/main.typ).
 The [metadata](../formalization.yaml) records provenance and AI cross-review.
 No independent human mathematical review has occurred. Local checks do not
 establish Palomar registration or editorial acceptance.
@@ -41,29 +41,25 @@ Typst article. Use the actual output for the checkout being evaluated.
 
 `just verify` runs `just palomar-layout-check` before the Lean build. That target runs `scripts/palomar_layout_regression.rb` and the tracked-tree check. Boundary regressions cover 10,000/10,001 Lean lines, 1,000/1,001 Challenge lines, 100 KiB/+1 byte, the 300-line and 32 KiB warnings, exactly 500 MiB and 500 MiB plus one byte using a tracked `.lake` file, LF/CRLF and unterminated lines, ordinary nested comments, both prohibited documentation-comment forms before `module`, the `lakefile.lean` exception, symlinks, `.git` exclusion, `.lake` source exclusion with `.lake` byte inclusion, and tracked versus untracked files.
 
-## Decision and execution
+## Focused checks
 
-The root-free algorithm has a separate Boolean decision path.
-`decideRankOne_iff` and `decideRankOne_eq_isSome` connect the
-mathematical Boolean to formal rank-one membership and the constructive
-factor solver's success flag. `decideRankOneExecute_contract` bounds its
-source schedule by `362*(n*n+Nat.clog 2 w)` steps, `3+4*n+10*N(n)` logical
-reads and 37 auxiliary words. The RAM theorem `ramRootFree_correct` returns no
-factor witness: it halts at PC 41 with `exitZero` (status code 2) exactly for
-rank-one inputs, and at PC 42 with `exitActive` (code 3) exactly for rejection.
-It is certified within `502*(n*n+Nat.clog 2 w)` instructions, with loads no
-greater than steps, no stores, unchanged input and 25 writable words.
+Inside `nix develop`, run `just` to see the full [recipe list](../justfile).
+The following commands isolate common verification tasks.
 
-The public `Dyadic.RamRootFree.FirstTerminalRun` predicate and
-`Dyadic.RamRootFree.ramRootFree_firstTerminal` package run equality, positive
-length, terminal verdict, and running strict prefixes with the resource and
-safety facts from the same execution witness.
-`Dyadic.RamRootFree.firstTerminalRun_unique` compares two such traces by their
-strict-prefix conditions; `Dyadic.RamRootFree.firstTerminalRun_absorbs` uses the machine's halted-state
-semantics. The library exports
-`RootFreeExecution` plus `RamRootFreeCorrect` through `Dyadic.lean`.
+| Task | Command |
+| --- | --- |
+| Build a single module | `just check Dyadic.RankOne.RootFree` |
+| Compile the public statements and proofs | `just challenge` |
+| Compare the selected declarations | `just comparator` |
+| Inspect transitive proof dependencies | `just axiom-audit` |
+| Check the constructor against exhaustive examples | `just constructive-check` |
+| Run the RAM interpreter regressions | `just ram-check` |
 
-For a separate check of repeated instruction sequences, run
+For the execution contracts, see the [source model](execution-model.md) and
+[RAM certification](ram-certification.md). The following additional checks
+are separate from `just verify`.
+
+To check repeated instruction sequences, run
 `nix develop -c just ram-struct-trial-check` after the build.
 [RamStructTrial](../Dyadic/RankOne/RamStructTrial.lean) compiles a structured
 coefficient read at each of 30 addresses. The regression compares all 450
@@ -71,8 +67,8 @@ instructions with the root-free RAM program. This checks those specific
 slices independently of the solver proof.
 
 The regular RAM regression checks its terminal state
-at the budget boundary without executing an extra instruction. A separate
-optional differential target checks all 4096 arithmetic-packed forms at
+at the budget boundary without executing an extra instruction. The optional
+`nix develop -c just ram-root-free-exhaustive-check` target checks all 4096 arithmetic-packed forms at
 `(2,4)` and all 4096 at `(3,2)` against the RAM interpreter; this is regression
 evidence, not a proof.
 
