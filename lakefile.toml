@@ -1,0 +1,24 @@
+name = "dyadic"
+version = "0.1.0"
+defaultTargets = ["Dyadic"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Dyadic"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_exe]]
+name = "ramRegression"
+root = "RamNative"
+srcDir = ".lake/ram-native"
+moreLeanArgs = ["-DwarningAsError=true"]

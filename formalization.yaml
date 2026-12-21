@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Exact dyadic rank-one factorization"
+  description: >-
+    A Lean formalization of exact rank-one factorization over finite dyadic
+    rings, including a transparent root-free criterion, a constrained
+    constructive factorization interface, exact deterministic adaptive query
+    depth, coupled Newton mathematics, and separately certified source and RAM
+    executions.
+  authors:
+    - "Benoît Amiaux"
+  license: "MIT"
+  responsible_maintainers:
+    - "Benoît Amiaux"
+classification:
+  arxiv: ["cs.CC", "math.RA"]
+  msc2020: ["11E08", "68Q17"]
+sources:
+  - title: "Root-Free Decision and One-Candidate Factorization of Quadratic Forms Modulo Powers of Two"
+    type: "original-proof"
+    location: "paper/main.typ"
+    relationship: "other"
+    note: >-
+      The manuscript and Lean development were developed together and jointly
+      present the result; neither is an independent prior source for the other.
+      This entry records that co-developed presentation and makes no claim of
+      historical priority or literature novelty.
+  - title: "Complexity measures and decision tree complexity: a survey"
+    authors: ["H. Buhrman", "R. de Wolf"]
+    type: "paper"
+    location: "https://doi.org/10.1016/S0304-3975(01)00144-X"
+    relationship: "background"
+    note: "Decision-tree complexity and sensitivity."
+  - title: "Quadratic Forms Over Semilocal Rings"
+    authors: ["R. Baeza"]
+    type: "book"
+    location: "https://doi.org/10.1007/BFb0070341"
+    relationship: "background"
+    note: "Quadratic forms over rings and the role of polarization."
+status:
+  scope: >-
+    The formalization proves a root-free coefficient criterion equivalent to
+    formal rank-one membership and a one-candidate constructor with exact
+    success, rejection and canonical-zero semantics. It also proves exact
+    adaptive query depth, a coupled Newton contract, abstract source costs and
+    fixed-program RAM correctness and resource bounds. Comparator selects ten
+    theorem roots and one supplied constructor definition; its interface
+    certifies extensional correctness, not a one-candidate strategy or cost.
+    Source and RAM guarantees are separate library results. None is a bit-cost,
+    hardware-time, compiled Lean allocation or randomized guarantee.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6-luna"]
+      framework: "T3 Code with Codex harness"
+      tool_setup: >-
+        AI systems generated the mathematical arguments, algorithmic
+        constructions, Lean formalizations and manuscript. Lean 4 and Mathlib
+        were built with Lake in the pinned Nix environment; Just, Ruby, Typst
+        and Comparator were used for checks. This entry records the current
+        identifiable agent setup; earlier sessions are not fully inventoried.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Linux development environment"
+      prompting_notes: >-
+        Benoît Amiaux initiated and coordinated the project, specified its
+        objectives, organized cross-model reviews and required machine
+        verification of the formal results. Available records do not preserve
+        a complete model, framework or version roster for earlier agent sessions
+        and cross-model reviews, so this method entry is not a complete history.
+  spend_usd: "subscription-based"
+  notes: >-
+    AI disclosure. AI systems generated the mathematical arguments, algorithmic
+    constructions, Lean formalizations and manuscript. Benoît Amiaux initiated
+    and coordinated the project, specified its objectives, organized cross-model
+    reviews and required machine verification of the formal results. No
+    independent human mathematical review has been conducted. The coordinator
+    does not claim independent derivation or full mathematical understanding of
+    the proofs. The exact models, frameworks and versions for every earlier
+    agent session were not preserved in available records. No hosted CI is used.
+fidelity:
+  divergences: >-
+    The root-free theorem proves membership equivalence; the selected
+    constructive theorem specifies exact output semantics but does not state
+    candidate count or resource bounds. The library separately proves the
+    one-candidate strategy and source/RAM resource contracts. Oracle-query,
+    source-step and RAM instruction models are distinct. RAM bounds are for
+    abstract fixed-width word operations and do not imply bit complexity,
+    hardware time or compiled Lean allocation. Comparator checks only its ten
+    selected theorem declarations and supplied definition, not every completed
+    library declaration.
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Neon (AI cross-review; model and version not recorded)"
+  notes: >-
+    The AI cross-review identified as Neon checked the root-free criterion,
+    its bridge to the library decision, constructor success/rejection and zero
+    semantics, the formal-square lemma, coupled Newton statement fidelity and
+    the manuscript correspondence.
+    No independent human mathematical review has occurred. The reviewer's
+    underlying model and version were not recorded.
+alignment:
+  namespace: "Dyadic.RankOne"
+  statements:
+    - source: "one-bit precision invariance of formal squares"
+      lean: "Dyadic.RankOne.formalSquare_eq_of_highBit"
+      module: "Dyadic/RankOne/Constructive.lean"
+      status: "proved"
+      note: >-
+        At widths at least two, coefficient changes by multiples of the top bit
+        preserve a formal square. Its proof uses a private two-torsion helper in
+        Constructive.lean. The public theorem is not a Comparator root.
+    - source: "direct root-free criterion"
+      lean: "Dyadic.RankOne.rootFreeCriterion_iff"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+      note: >-
+        The self-contained transparent Challenge test accepts exactly the
+        formally rank-one inputs at positive dimension and width.
+    - source: "root-free library bridge"
+      lean: "Dyadic.RankOne.rootFreeSpec_test_eq_decideRankOne"
+      module: "Solution.lean"
+      status: "proved"
+      note: "The direct specification test equals the existing executable decision predicate."
+    - source: "supplied constructor definition"
+      lean: "Dyadic.RankOne.constructiveRankOneDecision"
+      module: "Challenge.lean / Solution.lean"
+      status: "supplied"
+      note: >-
+        Challenge.lean contains the precise signature with a definition hole;
+        Solution.lean supplies the factorRankOne? wrapper. Its behavior is
+        constrained by constructiveRankOneDecision_spec on every positive-
+        dimension, positive-width input, including zero.
+    - source: "exact constructor result contract"
+      lean: "Dyadic.RankOne.constructiveRankOneDecision_spec"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+      note: >-
+        Success returns a factorization, rejection is exact nonfactorizability,
+        and zero returns the canonical first-basis-vector pair.
+    - source: "root-free test and constructor agreement"
+      lean: "Dyadic.RankOne.rootFreeCriterion_agrees"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+      note: "The criterion agrees with the supplied constructor's success flag."
+    - source: "formal product and formal rank-one predicate"
+      lean: "Dyadic.RankOne.formalProduct"
+      module: "Challenge.lean"
+      status: "other"
+      note: >-
+        A coefficient function on unordered pairs, with diagonal coefficient
+        u_i v_i and crossed coefficient u_i v_j + u_j v_i.
+    - source: "exact found/rejected decision contract"
+      lean: "Dyadic.RankOne.RankOneDecisionSpec"
+      module: "Challenge.lean"
+      status: "other"
+      note: >-
+        Specifies exact factor witnesses, exact negative answers, and the
+        canonical zero-input result; the constructive instance is proved in
+        Solution from the independent executable factorization module.
+    - source: "rank-one witness for the dense lower bound"
+      lean: "Dyadic.RankOne.qStar_isFormalRankOne"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+      note: "The displayed qStar input is a formal product at every width."
+    - source: "deterministic adaptive dense lower bound"
+      lean: "Dyadic.RankOne.rankOneDecisionLowerBound"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+      note: >-
+        For n ≥ 3 and w ≥ 1, every exact deterministic adaptive tree deciding
+        formal rank one on all dense coefficient inputs reads at least
+        n(n+1)/2 distinct coefficients on qStar.
+    - source: "agreement preserves the complete adaptive query path"
+      lean: "Dyadic.RankOne.QueryTree.queriedCoordinates_eq_of_eq_on_queried"
+      module: "Challenge.lean / Dyadic/RankOne/DecisionTree.lean"
+      status: "proved"
+      note: >-
+        If two oracles agree on all coordinates queried on the original input,
+        the tree follows the same complete query path. Solution imports this
+        proved declaration from DecisionTree.lean.
+    - source: "exact worst-case decision depth for n ≥ 2"
+      lean: "Dyadic.RankOne.rankOneDecisionDepthOptimal"
+      module: "Challenge.lean / Dyadic/RankOne/QueryComplexity.lean"
+      status: "proved"
+      note: >-
+        Every correct tree has worst-case actual read depth at least n(n+1)/2;
+        an exhaustive loader attains it on every input.
+    - source: "zero-read decision for n = 1"
+      lean: "Dyadic.RankOne.rankOneDecisionDepth_one"
+      module: "Challenge.lean / Dyadic/RankOne/QueryComplexity.lean"
+      status: "proved"
+      note: "Every one-dimensional form is rank one, so a constant-true tree suffices."
+    - source: "one-read constructive output for n = 1"
+      lean: "Dyadic.RankOne.rankOneConstructiveQueryDepthOptimal"
+      module: "Challenge.lean / Dyadic/RankOne/QueryComplexity.lean"
+      status: "proved"
+      note: >-
+        Reading the sole coefficient returns factors; no tree that returns
+        correct factors for every form can have zero worst-case reads.
+    - source: "certified bounded coupled scalar Newton iteration"
+      lean: "Dyadic.RankOne.coupledNewton_iteration_contract"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+      note: >-
+        The mathematical coupled iteration returns a quadratic root and a
+        checked derivative inverse for compatible odd-cross inputs. The
+        compared contract is restated in Solution.lean over the independent
+        executable model in Dyadic.RankOne.CoupledNewton. Its first-order
+        source-step/storage bounds are not a machine-level RAM cost certificate.
+    - source: "constructive factorization soundness and completeness"
+      lean: "Dyadic.RankOne.factorRankOne?_isSome_iff"
+      module: "Dyadic/RankOne/Constructive.lean"
+      status: "proved"
+      note: >-
+        The executable candidate is accepted exactly for formally rank-one
+        inputs; returned factors reconstruct the original form at full width.
+acknowledgements: "Lean 4, Mathlib, Nix, and Palomar Comparator."

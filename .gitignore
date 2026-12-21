@@ -1,0 +1,6 @@
+.direnv/
+.lake/
+result
+*.olean
+*.ilean
+*.pdf

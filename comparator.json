@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Dyadic.RankOne.qStar_isFormalRankOne",
+    "Dyadic.RankOne.rankOneDecisionLowerBound",
+    "Dyadic.RankOne.QueryTree.queriedCoordinates_eq_of_eq_on_queried",
+    "Dyadic.RankOne.rankOneDecisionDepthOptimal",
+    "Dyadic.RankOne.rankOneDecisionDepth_one",
+    "Dyadic.RankOne.rankOneConstructiveQueryDepthOptimal",
+    "Dyadic.RankOne.coupledNewton_iteration_contract",
+    "Dyadic.RankOne.rootFreeCriterion_iff",
+    "Dyadic.RankOne.constructiveRankOneDecision_spec",
+    "Dyadic.RankOne.rootFreeCriterion_agrees"
+  ],
+  "definition_names": [
+    "Dyadic.RankOne.constructiveRankOneDecision"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
