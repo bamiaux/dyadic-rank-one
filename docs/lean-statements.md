@@ -47,9 +47,11 @@ See the [claim index](claims-and-costs.md) for the corresponding Lean declaratio
 
 ## Provenance and review
 
-The manuscript and formalization were developed together and jointly present
-the results; the manuscript is not an independent prior source for this work.
-No historical-priority or literature-novelty claim is made.
+The manuscript and Lean development jointly present the results. Neither is
+an independent prior source for the other. The [literature search](literature-search.md)
+found no earlier recognition algorithm with all the guarantees described in
+Section 2 among the works examined. Literature novelty and historical priority
+remain unknown.
 
 **AI disclosure.** AI systems generated the mathematical arguments, algorithmic constructions, Lean formalizations and manuscript. An AI cross-review checked the root-free criterion, constructor contract and their Challenge/Lean/manuscript correspondence. Benoît Amiaux initiated and coordinated the project, specified its objectives, organized cross-model reviews and required machine verification of the formal results. No independent human mathematical review has been conducted. The coordinator does not claim independent derivation or full mathematical understanding of the proofs.
 

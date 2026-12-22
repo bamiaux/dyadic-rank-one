@@ -64,4 +64,4 @@ arguments, algorithms, Lean proofs and manuscript. The work received AI cross-re
 No independent human mathematical review has taken place. The coordinator does not claim
 independent derivation or full mathematical understanding of the proofs.
 
-[Provenance and automation](formalization.yaml) · [MIT license](LICENSE)
+[Provenance and automation](formalization.yaml) · [Literature search](docs/literature-search.md) · [MIT license](LICENSE)

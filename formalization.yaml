@@ -22,10 +22,12 @@ sources:
     location: "paper/main.typ"
     relationship: "other"
     note: >-
-      The manuscript and Lean development were developed together and jointly
-      present the result; neither is an independent prior source for the other.
-      This entry records that co-developed presentation and makes no claim of
-      historical priority or literature novelty.
+      The manuscript and Lean development jointly present the results.
+      Neither is an independent prior source for the other. Section 2 and
+      docs/literature-search.md document two limited searches. Among the works
+      examined, we found no earlier recognition algorithm with the full
+      combination of guarantees described in Section 2. Literature novelty
+      and historical priority remain unknown.
   - title: "Complexity measures and decision tree complexity: a survey"
     authors: ["H. Buhrman", "R. de Wolf"]
     type: "paper"

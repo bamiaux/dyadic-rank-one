@@ -38,7 +38,7 @@ Modulo Powers of Two]]
 ]
 #v(2pt)
 #block(inset: (x: 15pt))[
-  The manuscript and Lean development were developed together and jointly present these results. Neither is an independent prior source for the other; no historical-priority or literature-novelty claim is made.
+  The manuscript and Lean development jointly present these results. Section 2 reports a limited literature search. Literature novelty and historical priority remain unknown.
 ]
 #v(2pt)
 #block(inset: (x: 15pt))[
@@ -99,16 +99,18 @@ The binary restriction in that case has nonsingular polar matrix modulo two. Its
 
 *Multivariate lifting.* Lecerf [L] studies lifting and recombination for bivariate polynomials over fields. In our singular branch the primitive reduction is the square of a linear form over $𝔽_2$. The two reduced linear factors coincide, so the usual coprime-factor lifting hypothesis fails.
 
-*Modular factoring.* Sălăgean [S] studies univariate factorization over $ℤ \/ 4ℤ$ and related Galois rings. Dwivedi, Mittal and Saxena [DMS] give a randomized algorithm for univariate factoring modulo $p^k$ for $k ≤ 4$. Chakrabarti, Dwivedi and Saxena [CDS] treat polynomial systems and, as an application, finding a univariate factor of degree $δ$ for bounded $k+δ$. We fix the total degree at two and the prime at two, allowing both dimension and precision to grow. The structure of the coefficient equations lets us avoid a general system solver.
+*Modular factoring.* Sălăgean [S] studies univariate factorization over $ℤ \/ 4ℤ$ and related Galois rings. Dwivedi, Mittal and Saxena [DMS] give a randomized algorithm for univariate factoring modulo $p^k$ for $k ≤ 4$. Chakrabarti, Dwivedi and Saxena [CDS] treat polynomial systems and, as an application, finding a univariate factor of degree $δ$ for bounded $k+δ$. Matching coefficients of $Q=L M$ gives $2n$ unknowns. The efficiency guarantee in [CDS, Thm. 1] then assumes bounded $2n+w$.
 
 *Decision versus extraction.* Scalar quadratic congruences modulo powers of two have explicit solvability criteria [DMR]. Detection and extraction of polynomial powers are also separate algorithmic problems in other settings, including lacunary polynomials over fields [GR]. Here the decisive step is to check a single scaled square at the remaining precision. This works even when no mixed coefficient is a unit.
 
 #thm("Theorem 1 (decision)", (rn+"decideRankOne_iff", rn+"decideRankOne_eq_isSome", rn+"rootFreeSpec_test_eq_decideRankOne", rn+"rootFreeCriterion_iff", rn+"rootFreeCriterion_agrees"))[
   For every $n,w ≥ 1$, Algorithm 1 accepts $Q$ exactly when $Q=L M$. It uses no modular inversion or root extraction. Its answer agrees with success of the constructive algorithm.
 ]
-Sections 3–5 prove the criterion. Section 6 constructs the pair when requested. Sections 7–8 separate query depth from instruction and workspace bounds.
+Sections 3–5 prove the criterion, Section 6 constructs factors and Sections 7–8 analyze costs.
 
-*Scope of novelty.* To our knowledge, the combination of root- and inversion-free recognition, unrestricted dimension and precision, $O(n^2 + log w)$ deterministic word cost and constant auxiliary words has not previously been given for this problem. This claim concerns the combination. The scalar square test, simple-root lifting and the sensitivity method used below are classical.
+*Literature search.* On 22 December 2026 two AI-assisted searches of web-indexed literature and arXiv examined splitting over fields and local rings, dyadic normal forms, modular factoring and square tests. We checked selected citations. See `docs/literature-search.md` for queries, comparisons and access limits.
+
+Among the works examined, we found no deterministic test for $Q=L M$ over $R_w$ combining all $n,w ≥ 1$ (including singular and nonprimitive inputs), no root extraction or modular inversion, and $O(n^2 + log w)$ instructions with $O(1)$ auxiliary words in the model of Section 8. This limited search leaves priority open. Scalar square tests, simple-root lifting and the sensitivity method are classical.
 
 
 #pagebreak()
